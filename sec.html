@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CNRM | Secure Access Terminal</title>
+    <style>
+        body {
+            background: #000;
+            color: #00ff00;
+            font-family: 'Courier New', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        .monitor {
+            border: 1px solid #00ff00;
+            padding: 50px;
+            box-shadow: 0 0 15px #00ff00;
+        }
+        .blink { animation: blinker 1.5s linear infinite; color: red; font-weight: bold; }
+        @keyframes blinker { 50% { opacity: 0; } }
+    </style>
+</head>
+<body oncontextmenu="return false;"> <div class="monitor">
+        <h1>SECURE CONNECTION ACTIVE</h1>
+        <p class="blink">WARNING: SYSTEM MONITORING ENABLED</p>
+        <p>Any attempt to use unauthorized shortcuts (F12, Ctrl+U, etc.) <br> will result in immediate session termination.</p>
+    </div>
+
+    <script>
+        // Function to close the system
+        function terminateSystem() {
+            alert("Security Protocol Triggered. Closing session...");
+            window.close();
+            // Redirect as a backup if window.close is blocked
+            window.location.href = "about:blank";
+        }
+
+        // --- SHORTCUT DETECTION ENGINE ---
+        window.addEventListener('keydown', function(e) {
+            
+            // 1. Block F12 (Standard DevTools)
+            if (e.keyCode === 123) {
+                e.preventDefault();
+                terminateSystem();
+            }
+
+            // 2. Block Ctrl + Shift + I (Inspect)
+            // 3. Block Ctrl + Shift + J (Console)
+            // 4. Block Ctrl + Shift + C (Element Selector)
+            if (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67)) {
+                e.preventDefault();
+                terminateSystem();
+            }
+
+            // 5. Block Ctrl + U (View Page Source)
+            if (e.ctrlKey && e.keyCode === 85) {
+                e.preventDefault();
+                terminateSystem();
+            }
+
+            // 6. Block Ctrl + S (Save Page)
+            if (e.ctrlKey && e.keyCode === 83) {
+                e.preventDefault();
+                terminateSystem();
+            }
+        }, false);
+
+        // --- CONTINUOUS DEV-KIT DETECTION ---
+        // This detects if the DevTools window is already open or opened via menu
+        setInterval(function() {
+            if (window.outerWidth - window.innerWidth > 160 || window.outerHeight - window.innerHeight > 160) {
+                terminateSystem();
+            }
+        }, 500);
+
+    </script>
+</body>
+</html>
